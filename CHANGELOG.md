@@ -1,5 +1,15 @@
 # @the-digital-stride/payload-passkeys
 
+## 1.2.1
+
+### Patch Changes
+
+- [#32](https://github.com/The-Digital-Stride/payload-passkeys/pull/32) [`0a97816`](https://github.com/The-Digital-Stride/payload-passkeys/commit/0a97816bf5917cd015fefc558735e6e0619a0e93) Thanks [@thedigitalstride](https://github.com/thedigitalstride)! - README and `refuseSignInUnless` docs: say that Payload's Postgres adapter only keeps a connection for itself before Payload 3.94.1. A pool of at least 3 is still the advice for every supported version.
+
+- [#35](https://github.com/The-Digital-Stride/payload-passkeys/pull/35) [`0743c59`](https://github.com/The-Digital-Stride/payload-passkeys/commit/0743c593d9b3184603e897b356be2a6b6b5fb2c8) Thanks [@thedigitalstride](https://github.com/thedigitalstride)! - README: the compatibility table adds Payload 3.94.2, which every pull request now tests on all three databases, and says not to use this version on a Payload 4 beta yet.
+
+- [#33](https://github.com/The-Digital-Stride/payload-passkeys/pull/33) [`4b3ad2b`](https://github.com/The-Digital-Stride/payload-passkeys/commit/4b3ad2b26f7d900e7719755ddfc1f779ac38ba6d) Thanks [@thedigitalstride](https://github.com/thedigitalstride)! - Update `@simplewebauthn/server` from 14.0.3 to 14.1.0. Android Key attestation now checks the root certificate before the chain and knows Google's new CA1 trust anchor, and TPM attestation parses more key schemes. In the plugin's logs, a refused origin now reads `verification_failed: Unexpected response origin …` (it used to say "authentication response origin" or "registration response origin").
+
 ## 1.2.0
 
 ### Minor Changes
