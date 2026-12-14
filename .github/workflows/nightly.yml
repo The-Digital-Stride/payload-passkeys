@@ -18,7 +18,8 @@ jobs:
         adapter: [mongo, sqlite, postgres]
         payload: [latest, beta]
     # beta (the next major) is outside the peer range and informational: it may fail without
-    # failing the run, so only a `latest` failure reaches the report job.
+    # failing the run, so only a `latest` failure reaches the report job. It runs on Node 24:
+    # the Payload 4 betas require Node ^24.22.3 || >=26.13.1 in their `engines`.
     continue-on-error: ${{ matrix.payload == 'beta' }}
     name: contract (payload ${{ matrix.payload }}, ${{ matrix.adapter }})
     services:
@@ -39,6 +40,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ matrix.payload == 'beta' && '24' || '22' }}
       # Under pnpm's seven-day minimumReleaseAge, a dist-tag resolves to the newest version that
       # is at least a week old (checked with pnpm 11.28.10 on 2026-11-06: latest gave 3.92.1 while
       # the tag pointed at 3.93.0, and beta gave 4.0.0-beta.6 while it pointed at beta.7).

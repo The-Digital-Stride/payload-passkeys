@@ -408,7 +408,7 @@ Two Payload behaviours to allow for:
   - **Postgres read replicas:** the re-read goes to the primary because the session write just happened (Payload's `readReplicasAfterWriteInterval`, 2 seconds by default). Keep `isAllowed` fast, and don't lower that interval.
   - **Without transactions**, the stale write is already committed when the hook runs, so the re-read sees it. Only a disable made before the sign-in started is caught. A disable that lands in the window can be undone, and the user stays signed in. Login attempts and any lockout are also cleared before the hook runs, and a refused password reset has already saved the new password and used up the token. After disabling someone, reload the user and check that the change held.
   - **In production, use transactions** (a MongoDB replica set, Postgres, or SQLite with `transactionOptions`).
-  - **Postgres needs a pool of at least 3.** Payload's Postgres adapter keeps one connection for itself, the sign-in's transaction holds a second and the re-read needs a third. With `pool.max: 2`, or a full pool, the re-read waits until `recheckTimeoutMs` and then refuses the sign-in.
+  - **Postgres needs a pool of at least 3.** Before Payload 3.94.1, Payload's Postgres adapter keeps one connection for itself; the sign-in's transaction holds a second and the re-read needs a third. With too small a pool (`pool.max: 2` before 3.94.1, `pool.max: 1` from then on), or a full pool, the re-read waits until `recheckTimeoutMs` and then refuses the sign-in.
 
 ## Recovery
 
