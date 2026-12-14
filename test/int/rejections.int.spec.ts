@@ -138,12 +138,12 @@ const signInCases: SignInCase[] = [
   {
     name: 'wrong origin in clientDataJSON',
     overrides: { origin: 'https://evil.test' },
-    reason: /^verification_failed: Unexpected authentication response origin/,
+    reason: /^verification_failed: Unexpected response origin/,
   },
   {
     name: 'an allowed-looking origin on another port',
     overrides: { origin: 'http://localhost:3001' },
-    reason: /^verification_failed: Unexpected authentication response origin/,
+    reason: /^verification_failed: Unexpected response origin/,
   },
   {
     name: 'wrong RP ID hash',
@@ -350,7 +350,7 @@ const registrationCases: { name: string; overrides: CeremonyOverrides; reason: R
     {
       name: 'wrong origin',
       overrides: { origin: 'https://evil.test' },
-      reason: /^verification_failed: Unexpected registration response origin/,
+      reason: /^verification_failed: Unexpected response origin/,
     },
     {
       name: 'wrong RP ID',
