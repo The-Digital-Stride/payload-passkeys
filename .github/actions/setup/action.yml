@@ -14,8 +14,8 @@ runs:
   using: composite
   steps:
     # No `version` input: the action reads `packageManager` (pnpm@11.28.10) from package.json.
-    # v6.1.0, not v6.1.1: v6.1.1 was three days old on 2026-11-06, inside the seven-day cooldown
-    # this repo keeps for dependencies and actions alike (review L9). Dependabot moves it on.
+    # Dependabot moves this on, after the seven-day cooldown this repo keeps for dependencies and
+    # actions alike (review L9).
     # Its own store cache is off by default (`cache: 'false'`).
     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
     - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0

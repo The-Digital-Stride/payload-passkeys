@@ -532,10 +532,11 @@ Every pull request runs the integration suite, including the session contract te
 | 3.91.0  | yes     | yes         | yes    | 22                    |
 | 3.92.1  | yes     | yes         | yes    | 22                    |
 | 3.93.0  | yes     | yes         | yes    | 22, and 24 on MongoDB |
+| 3.94.2  | yes     | yes         | yes    | 22                    |
 
-Each night the contract tests and the integration suite also run against `payload@latest` and `payload@beta` on all three adapters. A `latest` failure opens an issue; `beta` is the next major and only informational. The end-to-end tests drive the admin in Chromium with a virtual authenticator, on Next.js 16.
+Each night the contract tests and the integration suite also run against `payload@latest` and `payload@beta` on all three adapters. A `latest` failure opens an issue; `beta` is the next major, runs on Node 24 (the Payload 4 betas need it) and is only informational. The end-to-end tests drive the admin in Chromium with a virtual authenticator, on Next.js 16.
 
-Payload 4 is supported once it is stable. The code already follows its import rules, and the one module that touches Payload's undocumented session helpers is tested against every supported minor.
+Payload 4 is supported once it is stable. The code already follows its import rules, and the one module that touches Payload's undocumented session helpers is tested against every supported minor. Don't use this version on a Payload 4 beta: as of December 2026 the nightly run against 4.0.0-beta.12 fails the session contract tests, because the beta has changed those helpers.
 
 ## Licence
 

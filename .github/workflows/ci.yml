@@ -56,7 +56,7 @@ jobs:
       fail-fast: false
       matrix:
         adapter: [mongo, sqlite, postgres]
-        payload: ['3.90.2', '3.91.0', '3.92.1', '3.93.0']
+        payload: ['3.90.2', '3.91.0', '3.92.1', '3.93.0', '3.94.2']
         node: ['22']
         include:
           - adapter: mongo
