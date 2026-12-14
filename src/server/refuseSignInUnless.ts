@@ -44,7 +44,8 @@ const forPredicate = (record: Record<string, unknown>, slug: string): Record<str
  *   disabling someone, reload their record and check the change held.
  *
  * On Postgres the re-read needs a pool connection of its own while the sign-in's transaction
- * holds one and the adapter keeps another, so the pool must allow at least 3. With read replicas
+ * holds one and the adapter keeps another (before Payload 3.94.1; later versions release it), so
+ * the pool must allow at least 3. With read replicas
  * the re-read goes to the primary because the session write was recent; keep `isAllowed` fast. If
  * the re-read takes longer than `recheckTimeoutMs` (default 5000), the sign-in is refused and an
  * error is logged.
