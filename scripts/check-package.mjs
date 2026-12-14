@@ -60,8 +60,8 @@ export const checkTarballContents = (tarball) => {
       if (!/^\d+\.\d+\.\d+$/.test(range))
         problems.push(`dependency ${name} is not pinned exactly: ${range}`)
     }
-    if (manifest.dependencies?.['@simplewebauthn/server'] !== '14.0.3') {
-      problems.push('SimpleWebAuthn server is not pinned to 14.0.3')
+    if (manifest.dependencies?.['@simplewebauthn/server'] !== '14.1.0') {
+      problems.push('SimpleWebAuthn server is not pinned to 14.1.0')
     }
     if (problems.length) throw new Error(`Package problems:\n${problems.join('\n')}`)
     console.log(
