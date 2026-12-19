@@ -66,8 +66,8 @@
     "typecheck": "tsc --noEmit -p dev/tsconfig.json"
   },
   "dependencies": {
-    "@simplewebauthn/browser": "14.0.0",
-    "@simplewebauthn/server": "14.1.0"
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.0"
   },
   "peerDependencies": {
     "@payloadcms/ui": ">=3.90.0 <4",
